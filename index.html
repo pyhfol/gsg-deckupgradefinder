@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDHREC Deck Update Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0a0c10;
+      --surface:   #111420;
+      --border:    #2a2d3a;
+      --gold:      #c9a84c;
+      --gold-dim-unused:  #7a6230;
+      --blue:      #4a7fa5;
+      --blue-dim:  #1e3a50;
+      --red:       #a03030;
+      --green:     #2e6b3e;
+      --white:     #d8d0c0;
+      --muted:     #BBBBBB;
+      --new-badge: #5a2e00;
+      --new-text:  #ff9a3c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 17.600px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle parchment noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    header .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.770rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(201,168,76,0.25);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1.045rem;
+    }
+
+    /* ── Mana pip decoration ── */
+    .mana-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: center;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .pip {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pip.w { background: #f8f0d0; }
+    .pip.u { background: #2a6fa8; }
+    .pip.b { background: #3a3040; border: 1px solid #666; }
+    .pip.r { background: #c0381a; }
+    .pip.g { background: #2a7040; }
+    .mana-line { flex: 1; max-width: 80px; height: 1px; background: var(--border); }
+
+    /* ── Input panel ── */
+    .input-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .input-panel label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.825rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .input-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .input-row input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--white);
+      font-family: 'EB Garamond', serif;
+      font-size: 1.155rem;
+      padding: 0.6rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-row input:focus { border-color: var(--gold); }
+    .input-row input::placeholder { color: var(--muted); }
+    .btn {
+      background: linear-gradient(135deg, #b8942e, #8a6d20);
+      border: none;
+      border-radius: 3px;
+      color: #1a1200;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.880rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.65rem 1.5rem;
+      text-transform: uppercase;
+      transition: opacity 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .options-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.990rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input[type=checkbox] { accent-color: var(--gold); width: 14px; height: 14px; }
+    .checkbox-label:hover { color: var(--white); }
+
+    /* ── Status / log ── */
+    #status {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.990rem;
+      min-height: 1.4rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    #status.error { color: #c05050; font-style: normal; }
+    #status.ok    { color: #4a9a60; font-style: normal; }
+
+    .progress-bar-wrap {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar-wrap.active { display: block; }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold));
+      border-radius: 2px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    /* ── Results ── */
+    #results { display: none; }
+    #results.visible { display: block; }
+
+    .results-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .results-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.100rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .results-meta {
+      font-size: 0.902rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .btn-sm {
+      font-size: 0.770rem;
+      padding: 0.4rem 0.9rem;
+    }
+
+    .deck-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      overflow: visible;
+      animation: fadeUp 0.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .deck-header:hover { background: rgba(201,168,76,0.04); }
+    .color-pips { display: flex; gap: 3px; align-items: center; min-width: 52px; justify-content: flex-start; }
+    .deck-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.990rem;
+      font-weight: 700;
+      color: var(--white);
+      flex: 1;
+    }
+    .deck-commander {
+      font-size: 0.902rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.715rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge.new-count {
+      background: var(--new-badge);
+      color: var(--new-text);
+      border: 1px solid #7a4000;
+    }
+    .badge.no-new {
+      background: rgba(40,45,55,0.8);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge.queued {
+      background: rgba(40,45,60,0.8);
+      color: #555a6a;
+      border: 1px solid #2a2d3a;
+    }
+    .badge.loading {
+      background: var(--blue-dim);
+      color: #7ab0d0;
+      border: 1px solid #1e4060;
+    }
+    .badge.err {
+      background: #3a1010;
+      color: #c06060;
+      border: 1px solid #5a2020;
+    }
+    .chevron { color: var(--muted); font-size: 0.825rem; transition: transform 0.2s; }
+    .deck-block.open .chevron { transform: rotate(90deg); }
+
+    .deck-body { display: none; padding: 1rem 1.25rem; overflow: visible; }
+    .deck-block.open .deck-body { display: block; }
+
+    /* New cards grid */
+    .new-cards-section { margin-bottom: 1rem; }
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.715rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; padding: 0.75rem; overflow: visible; }
+    .card-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      position: relative;
+      z-index: 0;
+    }
+    .card-row:hover { z-index: 10; }
+    .card-row.in-deck { opacity: 0.4; }
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-row:hover .card-img-wrap {
+      transform: scale(1.5);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+    }
+    .card-img-wrap img {
+      width: 100%;
+      aspect-ratio: 63 / 88;
+      object-fit: cover;
+      border-radius: 4.75% / 3.5%;
+      display: block;
+    }
+
+    .card-name {
+      font-size: 0.748rem;
+      text-align: center;
+      line-height: 1.3;
+      width: 100%;
+    }
+    .card-name a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .card-name a:hover { color: var(--gold); }
+
+    .card-stat {
+      font-size: 0.858rem;
+      color: var(--muted);
+      white-space: nowrap;
+      min-width: 55px;
+      text-align: right;
+    }
+    .card-stat .synergy {
+      display: inline-block;
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+      font-size: 0.792rem;
+      font-family: 'Cinzel', serif;
+    }
+    .synergy.pos { background: rgba(46,107,62,0.4); color: #6dbb8a; }
+    .synergy.neg { background: rgba(160,48,48,0.3); color: #c07070; }
+    .synergy.neu { background: rgba(50,55,70,0.5); color: var(--muted); }
+
+    /* ── Shortlist floating panel ── */
+    #shortlistPanel {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 300px;
+      max-height: 70vh;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+      z-index: 2000;
+      transition: max-height 0.25s ease;
+    }
+    #shortlistPanel.collapsed { max-height: 50px; overflow: hidden; }
+    #shortlistHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    #shortlistHeader:hover { background: rgba(201,168,76,0.06); }
+    #shortlistTitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.77rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    #shortlistCount {
+      background: var(--gold);
+      color: #0a0c10;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 0.1rem 0.5rem;
+      min-width: 1.4rem;
+      text-align: center;
+    }
+    #shortlistBody {
+      overflow-y: auto;
+      flex: 1;
+      padding: 0.5rem 0;
+    }
+    .shortlist-group { padding: 0.5rem 1rem 0.35rem; }
+    .shortlist-group-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .shortlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      font-size: 0.875rem;
+      color: #BBBBBB;
+      gap: 0.4rem;
+    }
+    .shortlist-item-name { flex: 1; line-height: 1.3; }
+    .shortlist-remove {
+      background: none;
+      border: none;
+      color: #c06060;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 0 0.15rem;
+      opacity: 0.5;
+      transition: opacity 0.15s;
+      flex-shrink: 0;
+    }
+    .shortlist-remove:hover { opacity: 1; }
+    #shortlistActions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .shortlist-btn {
+      width: 100%;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.61rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.5rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-align: left;
+    }
+    .shortlist-btn:hover { background: rgba(201,168,76,0.25); }
+    .shortlist-btn.danger { border-color: #c06060; color: #c06060; background: rgba(192,96,96,0.08); }
+    .shortlist-btn.danger:hover { background: rgba(192,96,96,0.2); }
+    #shortlistEmpty {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #BBBBBB;
+      font-style: italic;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* ── Add to shortlist button — overlay at bottom of scaled card ── */
+    .add-shortlist-btn {
+      position: absolute;
+      top: 28%;
+      left: 6%;
+      width: 88%;
+      background: rgba(10,12,16,0.82);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.4rem;
+      border-radius: 3px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s, color 0.15s;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .card-row:hover .add-shortlist-btn { opacity: 1; }
+    .add-shortlist-btn:hover { background: var(--gold); color: #0a0c10; }
+    .add-shortlist-btn.added { background: var(--gold); color: #0a0c10; font-weight: 800; cursor: default; letter-spacing: 0.15em; }
+
+    .in-deck-tag {
+      font-size: 0.748rem;
+      font-family: 'Cinzel', serif;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.05rem 0.35rem;
+      white-space: nowrap;
+    }
+
+    .no-new-msg {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.990rem;
+      padding: 0.25rem 0;
+    }
+
+    .edhrec-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.770rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-decoration: none;
+      border: 1px solid var(--blue-dim);
+      border-radius: 2px;
+      padding: 0.3rem 0.7rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .edhrec-link:hover { background: var(--blue-dim); color: #7ab0d0; }
+    .moxfield-link { border-color: #a47bd4; color: #a47bd4; }
+    .moxfield-link:hover { background: rgba(164,123,212,0.15); color: #c4a0f0; }
+
+    /* Print / export area */
+    .export-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      justify-content: flex-end;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── Print styles ── */
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.770rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { color: var(--white); }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    @media print {
+      body { background: white; color: #111; }
+      body::before { display: none; }
+      header { border-bottom: 1px solid #ccc; }
+      header h1 { color: #333; text-shadow: none; }
+      .input-panel, .export-bar, .btn, .edhrec-link { display: none !important; }
+      .deck-block { border: 1px solid #ccc; background: white; page-break-inside: avoid; }
+      .deck-header { background: #f5f5f5; }
+      .deck-body { display: block !important; }
+      .card-name a { color: #111; }
+      #results { display: block !important; }
+      #status, .progress-bar-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Commander Format</div>
+    <h1>EDHREC Deck Update Report</h1>
+    <div class="mana-divider">
+      <span class="mana-line"></span>
+      <span class="pip w"></span>
+      <span class="pip u"></span>
+      <span class="pip b"></span>
+      <span class="pip r"></span>
+      <span class="pip g"></span>
+      <span class="mana-line"></span>
+    </div>
+    <p>See what's new on EDHREC for your favourited Moxfield decks</p>
+  </header>
+
+  <div class="input-panel">
+    <label for="username">Moxfield Username</label>
+    <div class="input-row" style="margin-top:0.5rem;margin-bottom:1.25rem">
+      <input type="text" id="username" placeholder="e.g. pyhfol" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div style="display:flex;gap:1.5rem;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:0.75rem">
+      <button class="tab-btn active" id="tabAuto" onclick="switchTab('auto')">Auto — discover from username</button>
+      <button class="tab-btn" id="tabManual" onclick="switchTab('manual')">Manual — paste deck URLs</button>
+    </div>
+
+    <div id="modeAuto">
+      <label for="nameFilter" style="font-size: 0.792rem;letter-spacing:0.15em;color:var(--gold);font-family:'Cinzel',serif;text-transform:uppercase">
+        Filter by deck name contains <span style="color:var(--muted);font-size: 0.715rem;letter-spacing:0.05em;text-transform:none;font-family:'EB Garamond',serif">(optional)</span>
+      </label>
+      <input type="text" id="nameFilter" placeholder="e.g.  [R]  — leave blank for all decks" autocomplete="off" spellcheck="false"
+        style="margin-top:0.4rem;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-family:'EB Garamond',serif;font-size: 1.100rem;padding:0.5rem 0.9rem;outline:none" />
+      <p style="margin-top:0.5rem;font-size: 0.902rem;color:var(--muted);font-style:italic;line-height:1.5">
+        Add a tag like <code style="background:rgba(255,255,255,0.07);padding:0.1rem 0.3rem;border-radius:2px">[R]</code> to deck names on Moxfield, then enter that tag here to filter. Leave blank for all Commander decks.
+      </p>
+    </div>
+
+    <div id="modeManual" style="display:none">
+      <label for="deckUrls">Deck URLs (one per line)</label>
+      <textarea id="deckUrls" rows="5" placeholder="https://www.moxfield.com/decks/abc123&#10;https://www.moxfield.com/decks/xyz456" style="margin-top:0.5rem;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-family:monospace;font-size: 0.935rem;padding:0.6rem 0.9rem;outline:none;resize:vertical"></textarea>
+      <p style="margin-top:0.4rem;font-size: 0.902rem;color:var(--muted);font-style:italic">Paste Moxfield deck URLs — your curated list, one per line. Username above is still needed to fetch deck details.</p>
+    </div>
+
+    <div class="options-row" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+        <label class="checkbox-label">
+          <input type="checkbox" id="optHighSynergy" checked />
+          Include High Lift cards
+        </label>
+      </div>
+      <button class="btn" id="runBtn" onclick="run()">Generate</button>
+    </div>
+  </div>
+
+  <div id="status">Enter your Moxfield username and click Generate.</div>
+
+  <details style="margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:0.75rem 1rem;font-size: 0.935rem;color:var(--muted)">
+    <summary style="cursor:pointer;font-family:'Cinzel',serif;font-size: 0.792rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">Troubleshooting / How it works</summary>
+    <div style="margin-top:0.75rem;line-height:1.7">
+      <p>This tool fetches data from <strong style="color:var(--white)">Moxfield</strong> and <strong style="color:var(--white)">EDHREC</strong> via a CORS proxy (required because browsers block direct cross-origin requests).</p>
+      <br>
+      <p><strong style="color:var(--white)">If you get "Failed to fetch" or proxy errors:</strong></p>
+      <ul style="margin-left:1.2rem;margin-top:0.4rem">
+        <li>Your Moxfield profile must be <strong style="color:var(--white)">public</strong> — check Settings → Privacy on moxfield.com</li>
+        <li>Try again in a minute — free CORS proxies occasionally go down briefly</li>
+        <li>Try a different browser or disable any VPN/privacy extensions that might block the proxy</li>
+        <li>If corsproxy.io is consistently blocked, you can edit the <code>PROXIES</code> array at the top of the script to use your own proxy</li>
+      </ul>
+      <br>
+      <p><strong style="color:var(--white)">Note on "New Cards":</strong> EDHREC marks cards as NEW when a set is freshly released. If there are no new cards, the section simply won't appear — that's normal between set releases.</p>
+    </div>
+  </details>
+  <div class="progress-bar-wrap" id="progressWrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="results">
+    <div class="results-header">
+      <h2 id="resultsTitle">Results</h2>
+      <span class="results-meta" id="resultsMeta"></span>
+    </div>
+    <div id="deckList"></div>
+  </div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// CORS proxy — tries multiple free proxies in sequence
+// If all fail, see the "Why am I getting errors?" section in the UI
+const PROXIES = [
+  url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+  url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+  // Add your own proxy here if needed: url => `https://your-proxy.example.com/?url=${encodeURIComponent(url)}`,
+];
+
+// Setting: skip fetching full deck card list (halves proxy requests — disable if proxies are struggling)
+// When false, "already in deck" detection is disabled but results are much more reliable
+const FETCH_DECK_CARDS = true;
+
+async function fetchWithTimeout(url, options = {}, ms = 20000) {
+  const controller = new AbortController();
+  const tid = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(tid);
+  }
+}
+
+async function proxyFetch(url, options = {}) {
+  let lastErr;
+  for (const makeProxy of PROXIES) {
+    // Try each proxy up to 2 times before moving to next
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const proxyUrl = makeProxy(url);
+        const resp = await fetchWithTimeout(proxyUrl, options);
+        if (!resp.ok) { lastErr = new Error(`HTTP ${resp.status}`); break; }
+        // allorigins wraps response in JSON { contents: "..." }
+        if (proxyUrl.includes('allorigins')) {
+          const json = await resp.json();
+          return { ok: true, status: 200, text: async () => json.contents, json: async () => JSON.parse(json.contents) };
+        }
+        return resp;
+      } catch(e) {
+        lastErr = e;
+        if (attempt === 0) await sleep(1000); // brief pause before retry
+      }
+    }
+  }
+  throw new Error(`All CORS proxies failed. ${lastErr?.message || ''}. See troubleshooting tips below.`);
+}
+
+// ─────────────────────────────────────────────
+// Moxfield: get all favourited Commander decks for a user
+// Uses the public Moxfield API (unofficial but stable)
+async function getMoxfieldDecks(username, nameFilter = '') {
+  const url = `https://api2.moxfield.com/v2/users/${encodeURIComponent(username)}/decks?pageNumber=1&pageSize=100&publicView=true&format=commander&sortType=updated&sortDirection=Descending`;
+  const resp = await proxyFetch(url, { headers: { 'Accept': 'application/json' } });
+  let data;
+  try { data = await resp.json(); } catch(e) { throw new Error('Could not parse Moxfield response. The proxy may be returning an error page.'); }
+  if (data.message) throw new Error(`Moxfield error: ${data.message}. Is your username correct and profile public?`);
+  if (!Array.isArray(data.data) && !data.data) throw new Error(`Unexpected Moxfield response. Username may be wrong or profile private.`);
+
+  let decks = data.data || [];
+
+  if (nameFilter) {
+    const needle = nameFilter.toLowerCase().trim();
+    const filtered = decks.filter(d => (d.name || '').toLowerCase().includes(needle));
+    if (filtered.length === 0) {
+      // Help debug: show a sample of actual deck names in the error
+      const sample = decks.slice(0, 3).map(d => `"${d.name}"`).join(', ');
+      throw new Error(`No decks found with "${nameFilter}" in the name. Found ${decks.length} Commander decks — sample names: ${sample}. Check spelling or leave blank to see all.`);
+    }
+    return filtered;
+  }
+
+  return decks;
+}
+
+// ─────────────────────────────────────────────
+// Moxfield: get full card list for a deck (to check what's already included)
+async function getDeckData(publicId) {
+  // Returns { cards: Set, commander: string|null, allCommanders: string[] }
+  try {
+    const url = `https://api2.moxfield.com/v2/decks/all/${publicId}`;
+    const resp = await proxyFetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!resp.ok) return { cards: new Set(), commander: null, allCommanders: [] };
+    const data = await resp.json();
+
+    // Extract ALL commander names (handles partner pairs, backgrounds, etc.)
+    const allCommanders = [];
+    if (data.commanders && typeof data.commanders === 'object') {
+      for (const key of Object.keys(data.commanders)) {
+        const name = data.commanders[key]?.card?.name || key;
+        if (name) allCommanders.push(name);
+      }
+    }
+    const commander = allCommanders[0] || null;
+
+    // Build card set — only if needed
+    const cards = new Set();
+    if (FETCH_DECK_CARDS) {
+      for (const sec of ['mainboard', 'sideboard', 'maybeboard', 'commanders']) {
+        if (data[sec]) {
+          for (const key of Object.keys(data[sec])) {
+            cards.add(key.toLowerCase());
+            const entry = data[sec][key];
+            if (entry?.card?.name) cards.add(entry.card.name.toLowerCase());
+          }
+        }
+      }
+    }
+    const deckName = data.name || null;
+    // Extract colour identity from the full deck data — more reliable than deck list for partners/DFC
+    const colorIdentity = data.colorIdentity || data.color_identity || [];
+    return { cards, commander, allCommanders, deckName, colorIdentity };
+  } catch(e) { return { cards: new Set(), commander: null, allCommanders: [], deckName: null, colorIdentity: [] }; }
+}
+
+// ─────────────────────────────────────────────
+// Convert deck name / commander name to EDHREC slug
+function toEdhrecSlug(name) {
+  // For double-faced cards (e.g. "Megatron, Tyrant // Megatron, Destructive Force"),
+  // EDHREC only has a page for the front face
+  const frontFace = name.split(' // ')[0].trim();
+  return frontFace
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
+// ─────────────────────────────────────────────
+// EDHREC: scrape new cards + optionally high-synergy cards
+async function fetchEdhrecJson(path) {
+  const url = `https://json.edhrec.com/pages/${path}.json`;
+  const resp = await proxyFetch(url);
+  if (!resp.ok) return null;
+  try { return await resp.json(); } catch(e) { return null; }
+}
+
+function extractCardlists(data) {
+  return data?.container?.json_dict?.cardlists
+    || data?.cardlists
+    || data?.data?.cardlists
+    || [];
+}
+
+function parseCards(cards) {
+  return cards.map(c => ({
+    name: c.name || c.sanitized_wo || '',
+    inclusion: c.inclusion || 0,
+    synergy: c.synergy || 0,
+    url: `https://edhrec.com/cards/${toEdhrecSlug(c.name || '')}`
+  })).filter(c => c.name);
+}
+
+async function getEdhrecData(commanderName, fallbackNames = []) {
+  const slug = toEdhrecSlug(commanderName);
+
+  // 1. Fetch commander page for New Cards
+  let cmdData = await fetchEdhrecJson(`commanders/${slug}`);
+
+  // Partner fallback
+  if (!cmdData && fallbackNames.length > 0) {
+    const partnerSlug = [commanderName, ...fallbackNames].map(toEdhrecSlug).join('-');
+    cmdData = await fetchEdhrecJson(`commanders/${partnerSlug}`);
+  }
+
+  if (!cmdData) throw new Error(`EDHREC has no page for "${commanderName}". The commander may be too new or obscure.`);
+
+  // 2. Fetch card page for High Lift cards
+  const cardData = await fetchEdhrecJson(`cards/${slug}`);
+
+  const result = { newCards: [], highLiftCards: [], slug };
+
+  // Parse New Cards from commander page
+  for (const section of extractCardlists(cmdData)) {
+    const label = (section.header || section.tag || '').toLowerCase();
+    if (label.includes('new')) {
+      result.newCards = parseCards(section.cardviews || section.cards || []);
+    }
+  }
+
+  // Parse High Lift from card page
+  if (cardData) {
+    for (const section of extractCardlists(cardData)) {
+      const label = (section.header || section.tag || '').toLowerCase();
+      if (label.includes('lift') || label.includes('high lift')) {
+        result.highLiftCards = parseCards(section.cardviews || section.cards || []);
+        break;
+      }
+    }
+    // Fallback: if no explicit "lift" section, grab first non-empty cardlist
+    if (!result.highLiftCards.length) {
+      for (const section of extractCardlists(cardData)) {
+        const cards = parseCards(section.cardviews || section.cards || []);
+        if (cards.length) { result.highLiftCards = cards; break; }
+      }
+    }
+  }
+
+  return result;
+}
+
+// ─────────────────────────────────────────────
+// Extract commander name from a Moxfield deck object
+// The deck LIST endpoint returns a different shape than the full deck endpoint
+function getCommanderName(deck) {
+  // Full deck endpoint: commanders is { "CardName": { card: { name: "..." } } }
+  if (deck.commanders && typeof deck.commanders === 'object') {
+    const keys = Object.keys(deck.commanders);
+    if (keys.length > 0) {
+      const entry = deck.commanders[keys[0]];
+      // Full deck shape: entry has .card.name
+      if (entry?.card?.name) return entry.card.name;
+      // List endpoint shape: key IS the card name
+      if (typeof entry === 'object' && keys[0].length > 1) return keys[0];
+    }
+  }
+  // Some list endpoints expose mainCommanderName directly
+  if (deck.mainCommanderName) return deck.mainCommanderName;
+  // commanders array (alternate shape)
+  if (Array.isArray(deck.commanders) && deck.commanders.length > 0) {
+    return deck.commanders[0]?.card?.name || deck.commanders[0]?.name || deck.commanders[0];
+  }
+  // Last resort: null so caller can fetch it separately
+  return null;
+}
+
+// Color identity → pip classes
+function colorsToPips(colors) {
+  if (!colors || colors.length === 0) return ['<span class="pip" style="background:#888;border:1px solid #aaa"></span>'];
+  const map = { W: 'w', U: 'u', B: 'b', R: 'r', G: 'g' };
+  return (colors).map(c => `<span class="pip ${map[c] || ''}"></span>`);
+}
+
+// ─────────────────────────────────────────────
+// UI helpers
+function setStatus(msg, cls = '') {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = cls;
+}
+
+function setProgress(pct) {
+  const wrap = document.getElementById('progressWrap');
+  const bar = document.getElementById('progressBar');
+  if (pct <= 0) { wrap.classList.remove('active'); bar.style.width = '0%'; return; }
+  wrap.classList.add('active');
+  bar.style.width = Math.min(100, pct) + '%';
+}
+
+function renderSynergy(val) {
+  const n = parseInt(val) || 0;
+  const cls = n > 5 ? 'pos' : n < -3 ? 'neg' : 'neu';
+  const sign = n > 0 ? '+' : '';
+  return `<span class="synergy ${cls}">${sign}${n}%</span>`;
+}
+
+// ─────────────────────────────────────────────
+// Main run
+function switchTab(mode) {
+  document.getElementById('modeAuto').style.display = mode === 'auto' ? 'block' : 'none';
+  document.getElementById('modeManual').style.display = mode === 'manual' ? 'block' : 'none';
+  document.getElementById('tabAuto').classList.toggle('active', mode === 'auto');
+  document.getElementById('tabManual').classList.toggle('active', mode === 'manual');
+}
+
+// Parse deck IDs from pasted Moxfield URLs
+function parseDeckUrls(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  return lines.map(line => {
+    const m = line.match(/moxfield\.com\/decks\/([A-Za-z0-9_-]+)/);
+    return m ? { publicId: m[1], id: m[1], name: line, colorIdentity: [], _manualEntry: true } : null;
+  }).filter(Boolean);
+}
+
+async function run() {
+  const username = document.getElementById('username').value.trim();
+  const isManual = document.getElementById('modeManual').style.display !== 'none';
+
+  if (!username) { setStatus('Please enter your Moxfield username.', 'error'); return; }
+
+  const showHighSynergy = document.getElementById('optHighSynergy').checked;
+  const showInDeck = document.getElementById('optShowInDeck')?.checked ?? false;
+
+  document.getElementById('runBtn').disabled = true;
+  document.getElementById('results').classList.remove('visible');
+  document.getElementById('deckList').innerHTML = '';
+  setProgress(5);
+  setStatus(`Fetching decks for ${username}…`);
+
+  let decks;
+
+  if (isManual) {
+    const urlText = document.getElementById('deckUrls').value.trim();
+    if (!urlText) { setStatus('Please paste at least one Moxfield deck URL.', 'error'); document.getElementById('runBtn').disabled = false; return; }
+    decks = parseDeckUrls(urlText);
+    if (!decks.length) { setStatus('No valid Moxfield deck URLs found. URLs should look like: moxfield.com/decks/abc123', 'error'); document.getElementById('runBtn').disabled = false; return; }
+    setStatus(`Found ${decks.length} deck${decks.length !== 1 ? 's' : ''} from URLs. Checking EDHREC…`);
+  } else {
+    try {
+      const nameFilter = document.getElementById('nameFilter').value.trim();
+      decks = await getMoxfieldDecks(username, nameFilter);
+    } catch(e) {
+      setStatus(e.message, 'error');
+      setProgress(0);
+      document.getElementById('runBtn').disabled = false;
+      return;
+    }
+    if (!decks.length) {
+      setStatus(`No public Commander decks found for "${username}".`, 'error');
+      setProgress(0);
+      document.getElementById('runBtn').disabled = false;
+      return;
+    }
+  }
+
+  setStatus(`Found ${decks.length} Commander deck${decks.length !== 1 ? 's' : ''}. Checking EDHREC…`);
+  document.getElementById('results').classList.add('visible');
+  const nameFilterVal = document.getElementById('nameFilter')?.value?.trim();
+  document.getElementById('resultsTitle').textContent = nameFilterVal
+    ? `${username}'s Decks (filtered: "${nameFilterVal}")`
+    : `${username}'s Decks`;
+  document.getElementById('resultsMeta').textContent = `Generated ${new Date().toLocaleDateString('en-AU', { day:'numeric', month:'long', year:'numeric' })}`;
+
+  const deckListEl = document.getElementById('deckList');
+
+  // Use event delegation for deck toggling — avoids injecting id into onclick
+  if (!deckListEl._delegated) {
+    deckListEl.addEventListener('click', e => {
+      const header = e.target.closest('.deck-header');
+      if (header) toggleDeck(header.dataset.deckid);
+    });
+    deckListEl._delegated = true;
+  }
+
+  // Render deck shells immediately
+  const deckEls = {};
+  window._deckEls = deckEls;
+  for (const deck of decks) {
+    const commander = getCommanderName(deck);
+    const colors = deck.colorIdentity || [];
+    const pips = colorsToPips(colors).join('');
+    const id = safeId(deck.publicId || deck.id);
+    // For manual entries, URL is stored as name — show placeholder until real name loads
+    const displayName = deck._manualEntry ? '…' : escHtml(deck.name);
+
+    const block = document.createElement('div');
+    block.className = 'deck-block';
+    block.id = `deck-${id}`;
+    block.innerHTML = `
+      <div class="deck-header" data-deckid="${escHtml(id)}">
+        <div class="color-pips">${pips}</div>
+        <div style="flex:1">
+          <div class="deck-name" id="name-${escHtml(id)}">${displayName}</div>
+          <div class="deck-commander" id="cmdr-${escHtml(id)}">${commander ? escHtml(commander) : '…'}</div>
+        </div>
+        <span class="badge queued" id="badge-${id}">Queued</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="deck-body" id="body-${id}">
+        <div style="color:var(--muted);font-style:italic;font-size:0.9rem">Loading…</div>
+      </div>`;
+    deckListEl.appendChild(block);
+    deckEls[id] = { block, commander, deck };
+  }
+
+  // Process each deck
+  for (let i = 0; i < decks.length; i++) {
+    const deck = decks[i];
+    const id = safeId(deck.publicId || deck.id);
+    let { commander } = deckEls[id];
+    const badgeEl = document.getElementById(`badge-${id}`);
+    const bodyEl = document.getElementById(`body-${id}`);
+
+    // Mark this deck as actively processing (others remain "Queued")
+    badgeEl.className = 'badge loading';
+    badgeEl.textContent = 'Checking…';
+
+    setProgress(10 + (i / decks.length) * 85);
+
+    try {
+      setStatus(`[${i+1}/${decks.length}] Fetching deck data…`);
+      const deckData = await getDeckData(id);
+
+      // Update deck name for manual entries (was showing URL placeholder)
+      if (deckData.deckName) {
+        const nameEl = document.getElementById(`name-${id}`);
+        if (nameEl) nameEl.textContent = deckData.deckName;
+      }
+
+      // Use resolved commander from full deck data (most reliable source)
+      if (deckData.commander) {
+        commander = deckData.commander;
+        const cmdrEl = document.getElementById(`cmdr-${id}`);
+        if (cmdrEl) {
+          cmdrEl.textContent = deckData.allCommanders.length > 1
+            ? deckData.allCommanders.join(' // ')
+            : commander;
+        }
+      }
+
+      if (!commander) throw new Error('Could not determine commander name.');
+
+      setStatus(`[${i+1}/${decks.length}] Checking EDHREC for ${commander}…`);
+
+      const edhrecData = await getEdhrecData(commander, deckData.allCommanders.slice(1));
+      // Only use deck cards for "in deck" detection if we fetched them
+      const deckCards = FETCH_DECK_CARDS ? deckData.cards : new Set();
+
+      const newCards = edhrecData.newCards || [];
+      const highLiftCards = edhrecData.highLiftCards || [];
+
+      // Fetch colour identities for High Lift cards and filter to commander colours
+      // Prefer full deck data colorIdentity (more reliable for partners/DFC) over deck list
+      const commanderColors = (deckData.colorIdentity && deckData.colorIdentity.length)
+        ? deckData.colorIdentity
+        : (deck.colorIdentity || []);
+      let liftFiltered = highLiftCards.filter(c => !deckCards.has(c.name.toLowerCase()));
+      if (liftFiltered.length > 0 && commanderColors.length > 0) {
+        setStatus(`[${i+1}/${decks.length}] Checking card colours…`);
+        const colorMap = await getScryfallColorIdentities(liftFiltered.map(c => c.name));
+        liftFiltered = liftFiltered.filter(c => {
+          const ci = colorMap[c.name.toLowerCase()] || colorMap[c.name.split(' // ')[0].trim().toLowerCase()];
+          if (!ci) return true; // unknown — include rather than hide
+          return isColorLegal(ci, commanderColors);
+        });
+      }
+
+      // Count new cards not in deck
+      const newNotInDeck = newCards.filter(c => !deckCards.has(c.name.toLowerCase()));
+      const liftNotInDeck = liftFiltered;
+      const hasResults = newNotInDeck.length > 0 || liftNotInDeck.length > 0;
+
+      // Badge always shows "View Report"
+      badgeEl.className = hasResults ? 'badge new-count' : 'badge no-new';
+      badgeEl.textContent = 'View Report';
+
+
+
+      // Render body
+      let html = '';
+      const slug = edhrecData.slug;
+
+      const newToShow = newCards.filter(c => !deckCards.has(c.name.toLowerCase()));
+      const liftToShow = showHighSynergy ? liftFiltered : [];
+
+      if (newToShow.length > 0) {
+        html += `<div class="new-cards-section">
+          <div class="section-label">✦ New Cards — not in your deck (${newToShow.length})</div>
+          <div class="card-list">`;
+        for (const card of newToShow) html += renderCardRow(card, false, commander);
+        html += `</div></div>`;
+      } else {
+        html += `<p class="no-new-msg">No new cards to add — you already have them all, or none are listed yet.</p>`;
+      }
+
+      if (liftToShow.length > 0) {
+        html += `<div class="new-cards-section" style="margin-top:1rem">
+          <div class="section-label">⬆ High Lift Cards — not in your deck (${liftToShow.length})</div>
+          <div class="card-list">`;
+        for (const card of liftToShow) html += renderCardRow(card, false, commander);
+        html += `</div></div>`;
+      } else if (showHighSynergy) {
+        html += `<p class="no-new-msg" style="margin-top:0.5rem">No High Lift cards to add either.</p>`;
+      }
+
+      html += `
+        <div style="display:flex;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap">
+          <a class="edhrec-link" href="https://edhrec.com/commanders/${encodeURIComponent(slug)}" target="_blank" rel="noopener">New Cards →</a>
+          <a class="edhrec-link" href="https://edhrec.com/cards/${encodeURIComponent(slug)}#highliftcards" target="_blank" rel="noopener">High Lift cards →</a>
+          <a class="edhrec-link moxfield-link" href="https://www.moxfield.com/decks/${id}" target="_blank" rel="noopener">Open Moxfield →</a>
+        </div>`;
+
+      bodyEl.innerHTML = html || '<p class="no-new-msg">Nothing to show.</p>';
+
+    } catch(e) {
+      badgeEl.className = 'badge err';
+      badgeEl.textContent = 'Error';
+      bodyEl.innerHTML = `<p style="color:#c06060;font-size:0.9rem">${escHtml(e.message)}</p>`;
+    }
+
+    // Small delay to avoid hammering
+    await sleep(800); // Give proxies breathing room between decks
+  }
+
+  setProgress(100);
+  setStatus(`Done! Found ${decks.length} deck${decks.length !== 1 ? 's' : ''}.`, 'ok');
+  setTimeout(() => setProgress(0), 800);
+  document.getElementById('runBtn').disabled = false;
+}
+
+function safeId(id) {
+  // Strip anything that isn't alphanumeric, hyphen, or underscore — prevents DOM injection via API-supplied IDs
+  return String(id).replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
+function safeUrl(url) {
+  // Only allow https:// URLs to edhrec.com — strips anything else
+  try {
+    const u = new URL(url);
+    if (u.protocol === 'https:' && u.hostname.endsWith('edhrec.com')) return url;
+  } catch(e) {}
+  return 'https://edhrec.com';
+}
+
+function cardImageUrl(name) {
+  return `https://api.scryfall.com/cards/named?format=image&version=normal&exact=${encodeURIComponent(name.split(' // ')[0].trim())}`;
+}
+
+function renderCardRow(card, inDeck, commanderName) {
+  const imgUrl = cardImageUrl(card.name);
+  const cardUrl = safeUrl(card.url) || '#';
+  const safeName = escHtml(card.name);
+  const safeCmdr = escHtml(commanderName || '');
+  // NOTE: button uses data attributes to avoid single-quote breakage in onclick strings
+  return `<div class="card-row${inDeck ? ' in-deck' : ''}" data-cardname="${safeName}" data-commander="${safeCmdr}">
+    <div class="card-img-wrap">
+      <a href="${cardUrl}" target="_blank" rel="noopener" style="display:block;width:100%">
+        <img src="${imgUrl}" alt="${safeName}" loading="lazy" onerror="this.style.display='none'" />
+      </a>
+      <button class="add-shortlist-btn" onclick="addToShortlistFromRow(this)">+ Add to Shortlist</button>
+    </div>
+    <div class="card-name"><a href="${cardUrl}" target="_blank" rel="noopener">${safeName}</a></div>
+  </div>`;
+}
+
+function toggleDeck(id) {
+  const block = document.getElementById(`deck-${id}`);
+  block.classList.toggle('open');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ─────────────────────────────────────────────
+// Scryfall: fetch colour identities for a list of card names
+// Uses /cards/collection — up to 75 cards per request, no proxy needed
+async function getScryfallColorIdentities(cardNames) {
+  const result = {}; // name (lowercase) → Set of colour letters
+  if (!cardNames.length) return result;
+
+  // Batch into groups of 75
+  for (let i = 0; i < cardNames.length; i += 75) {
+    const batch = cardNames.slice(i, i + 75);
+    try {
+      const resp = await fetch('https://api.scryfall.com/cards/collection', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifiers: batch.map(n => ({ name: n.split(' // ')[0].trim() })) })
+      });
+      if (!resp.ok) continue;
+      const data = await resp.json();
+      for (const card of (data.data || [])) {
+        result[card.name.toLowerCase()] = new Set(card.color_identity || []);
+      }
+    } catch(e) { /* silently skip — better to show than hide */ }
+  }
+  return result;
+}
+
+function isColorLegal(cardColorIdentity, commanderColors) {
+  // Card is legal if every colour in its identity is present in the commander's identity
+  // Colorless (empty set) is always legal
+  if (!commanderColors || commanderColors.length === 0) return true;
+  const cmdrSet = new Set(commanderColors.map(c => c.toUpperCase()));
+  for (const c of cardColorIdentity) {
+    if (!cmdrSet.has(c.toUpperCase())) return false;
+  }
+  return true;
+}
+
+// ─────────────────────────────────────────────
+// Shortlist
+const shortlist = []; // { cardName, commander }
+
+function toggleShortlist() {
+  const panel = document.getElementById('shortlistPanel');
+  panel.classList.toggle('collapsed');
+  document.getElementById('shortlistChevron').style.transform =
+    panel.classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+function decodeEntities(str) {
+  const txt = document.createElement('textarea');
+  txt.innerHTML = str;
+  return txt.value;
+}
+
+function addToShortlistFromRow(btn) {
+  const row = btn.closest('.card-row');
+  const name = decodeEntities(row.dataset.cardname || '');
+  const cmdr = decodeEntities(row.dataset.commander || '');
+  if (!name) return;
+
+  const exists = shortlist.find(i => i.cardName === name && i.commander === cmdr);
+  if (exists) {
+    btn.textContent = '✓ Added';
+    return;
+  }
+
+  shortlist.push({ cardName: name, commander: cmdr });
+  btn.textContent = '✓ Added';
+  btn.classList.add('added');
+  renderShortlist();
+
+  // Open panel if collapsed
+  const panel = document.getElementById('shortlistPanel');
+  if (panel.classList.contains('collapsed')) toggleShortlist();
+}
+
+function removeFromShortlist(idx) {
+  shortlist.splice(idx, 1);
+  renderShortlist();
+  // Re-sync any visible card buttons
+  document.querySelectorAll('.add-shortlist-btn.added').forEach(btn => {
+    const row = btn.closest('.card-row');
+    const name = row?.dataset.cardname?.replace(/&amp;/g,'&').replace(/&quot;/g,'"') || '';
+    const cmdr = row?.dataset.commander?.replace(/&amp;/g,'&').replace(/&quot;/g,'"') || '';
+    if (!shortlist.find(i => i.cardName === name && i.commander === cmdr)) {
+      btn.textContent = '+ Add to Shortlist';
+      btn.classList.remove('added');
+    }
+  });
+}
+
+function renderShortlist() {
+  const body = document.getElementById('shortlistBody');
+  const actions = document.getElementById('shortlistActions');
+  document.getElementById('shortlistCount').textContent = shortlist.length;
+
+  if (shortlist.length === 0) {
+    body.innerHTML = '<div style="padding:2rem 1rem;text-align:center;color:#BBBBBB;font-style:italic;font-size:0.875rem;line-height:1.6">No cards added yet.<br><br>Hover a card and tap to shortlist it.</div>';
+    actions.style.display = 'none';
+    return;
+  }
+
+  actions.style.display = 'flex';
+
+  // Group by commander
+  const groups = {};
+  shortlist.forEach((item, idx) => {
+    if (!groups[item.commander]) groups[item.commander] = [];
+    groups[item.commander].push({ ...item, idx });
+  });
+
+  let html = '';
+  for (const [cmdr, items] of Object.entries(groups)) {
+    html += `<div class="shortlist-group">
+      <div class="shortlist-group-label">${escHtml(cmdr || 'Unknown')}</div>`;
+    items.forEach(item => {
+      html += `<div class="shortlist-item">
+        <span class="shortlist-item-name">${escHtml(item.cardName)}</span>
+        <button class="shortlist-remove" onclick="removeFromShortlist(${item.idx})" title="Remove">×</button>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  body.innerHTML = html;
+}
+
+function copyShortlistMoxfieldGrouped() {
+  const groups = {};
+  shortlist.forEach(i => {
+    if (!groups[i.commander]) groups[i.commander] = [];
+    groups[i.commander].push(i.cardName);
+  });
+  let out = `EDHREC Deck Update Report\nGenerated: ${new Date().toLocaleDateString('en-AU', {day:'numeric',month:'long',year:'numeric'})}\n${'='.repeat(40)}\n\n`;
+  for (const [cmdr, cards] of Object.entries(groups)) {
+    out += `// ${cmdr}\n`;
+    cards.forEach(c => out += `1 ${c}\n`);
+    out += '\n';
+  }
+  const blob = new Blob([out.trim()], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function flashBtn(originalText, flashText) {
+  const btns = document.querySelectorAll('.shortlist-btn');
+  btns.forEach(b => { if (b.textContent.trim() === originalText) {
+    const orig = b.textContent;
+    b.textContent = flashText;
+    setTimeout(() => b.textContent = orig, 1800);
+  }});
+}
+
+function clearShortlist() {
+  shortlist.length = 0;
+  document.querySelectorAll('.add-shortlist-btn.added').forEach(btn => {
+    btn.textContent = '+ Add to Shortlist';
+    btn.classList.remove('added');
+  });
+  renderShortlist();
+}
+
+// ─────────────────────────────────────────────
+// Copy plain-text digest to clipboard
+function copyDigest() {
+  const blocks = document.querySelectorAll('.deck-block');
+  let out = `EDHREC Deck Update Report — ${new Date().toLocaleDateString()}\n${'='.repeat(50)}\n\n`;
+  blocks.forEach(b => {
+    const name = b.querySelector('.deck-name')?.textContent || '';
+    const commander = b.querySelector('.deck-commander')?.textContent || '';
+    const badge = b.querySelector('.badge')?.textContent || '';
+    out += `${name} (${commander}) — ${badge}\n`;
+    const rows = b.querySelectorAll('.card-row:not(.in-deck) .card-name a');
+    rows.forEach(r => { out += `  • ${r.textContent}\n`; });
+    out += '\n';
+  });
+  navigator.clipboard.writeText(out).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+// Allow Enter key to trigger run
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('username').addEventListener('keydown', e => {
+    if (e.key === 'Enter') run();
+  });
+});
+</script>
+
+  <div id="shortlistPanel">
+    <div id="shortlistHeader" onclick="toggleShortlist()">
+      <span id="shortlistTitle">✦ Shortlist</span>
+      <div style="display:flex;align-items:center;gap:0.6rem">
+        <span id="shortlistCount">0</span>
+        <span id="shortlistChevron" style="color:var(--gold);font-size:0.75rem;transition:transform 0.2s">▼</span>
+      </div>
+    </div>
+    <div id="shortlistBody">
+    </div>
+    <div id="shortlistActions" style="display:none">
+      <button class="shortlist-btn" onclick="copyShortlistMoxfieldGrouped()">⧉ Open as Text File</button>
+      <button class="shortlist-btn danger" onclick="clearShortlist()">✕ Clear Shortlist</button>
+    </div>
+  </div>
+
+
+</body>
+</html>
