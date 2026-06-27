@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- saved from url=(0047)https://pyhfol.github.io/gsg-deckupgradefinder/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EDHREC Deck Update Report</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link href="./EDHREC Deck Update Report_files/css2" rel="stylesheet">
   <style>
     :root {
       --bg:        #0a0c10;
@@ -627,20 +627,19 @@
   <div class="input-panel">
     <label for="username">Moxfield Username</label>
     <div class="input-row" style="margin-top:0.5rem;margin-bottom:1.25rem">
-      <input type="text" id="username" placeholder="e.g. pyhfol" autocomplete="off" spellcheck="false" />
+      <input type="text" id="username" placeholder="e.g. pyhfol" autocomplete="off" spellcheck="false">
     </div>
 
     <div style="display:flex;gap:1.5rem;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:0.75rem">
-      <button class="tab-btn active" id="tabAuto" onclick="switchTab('auto')">Auto — discover from username</button>
-      <button class="tab-btn" id="tabManual" onclick="switchTab('manual')">Manual — paste deck URLs</button>
+      <button class="tab-btn active" id="tabAuto" onclick="switchTab(&#39;auto&#39;)">Auto — discover from username</button>
+      <button class="tab-btn" id="tabManual" onclick="switchTab(&#39;manual&#39;)">Manual — paste deck URLs</button>
     </div>
 
     <div id="modeAuto">
-      <label for="nameFilter" style="font-size: 0.792rem;letter-spacing:0.15em;color:var(--gold);font-family:'Cinzel',serif;text-transform:uppercase">
-        Filter by deck name contains <span style="color:var(--muted);font-size: 0.715rem;letter-spacing:0.05em;text-transform:none;font-family:'EB Garamond',serif">(optional)</span>
+      <label for="nameFilter" style="font-size: 0.792rem;letter-spacing:0.15em;color:var(--gold);font-family:&#39;Cinzel&#39;,serif;text-transform:uppercase">
+        Filter by deck name contains <span style="color:var(--muted);font-size: 0.715rem;letter-spacing:0.05em;text-transform:none;font-family:&#39;EB Garamond&#39;,serif">(optional)</span>
       </label>
-      <input type="text" id="nameFilter" placeholder="e.g.  [R]  — leave blank for all decks" autocomplete="off" spellcheck="false"
-        style="margin-top:0.4rem;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-family:'EB Garamond',serif;font-size: 1.100rem;padding:0.5rem 0.9rem;outline:none" />
+      <input type="text" id="nameFilter" placeholder="e.g.  [R]  — leave blank for all decks" autocomplete="off" spellcheck="false" style="margin-top:0.4rem;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-family:&#39;EB Garamond&#39;,serif;font-size: 1.100rem;padding:0.5rem 0.9rem;outline:none">
       <p style="margin-top:0.5rem;font-size: 0.902rem;color:var(--muted);font-style:italic;line-height:1.5">
         Add a tag like <code style="background:rgba(255,255,255,0.07);padding:0.1rem 0.3rem;border-radius:2px">[R]</code> to deck names on Moxfield, then enter that tag here to filter. Leave blank for all Commander decks.
       </p>
@@ -648,14 +647,15 @@
 
     <div id="modeManual" style="display:none">
       <label for="deckUrls">Deck URLs (one per line)</label>
-      <textarea id="deckUrls" rows="5" placeholder="https://www.moxfield.com/decks/abc123&#10;https://www.moxfield.com/decks/xyz456" style="margin-top:0.5rem;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-family:monospace;font-size: 0.935rem;padding:0.6rem 0.9rem;outline:none;resize:vertical"></textarea>
+      <textarea id="deckUrls" rows="5" placeholder="https://www.moxfield.com/decks/abc123
+https://www.moxfield.com/decks/xyz456" style="margin-top:0.5rem;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-family:monospace;font-size: 0.935rem;padding:0.6rem 0.9rem;outline:none;resize:vertical"></textarea>
       <p style="margin-top:0.4rem;font-size: 0.902rem;color:var(--muted);font-style:italic">Paste Moxfield deck URLs — your curated list, one per line. Username above is still needed to fetch deck details.</p>
     </div>
 
     <div class="options-row" style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);justify-content:space-between;align-items:center">
       <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
         <label class="checkbox-label">
-          <input type="checkbox" id="optHighSynergy" checked />
+          <input type="checkbox" id="optHighSynergy" checked="">
           Include High Lift cards
         </label>
       </div>
@@ -666,7 +666,7 @@
   <div id="status">Enter your Moxfield username and click Generate.</div>
 
   <details style="margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:0.75rem 1rem;font-size: 0.935rem;color:var(--muted)">
-    <summary style="cursor:pointer;font-family:'Cinzel',serif;font-size: 0.792rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">Troubleshooting / How it works</summary>
+    <summary style="cursor:pointer;font-family:&#39;Cinzel&#39;,serif;font-size: 0.792rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">Troubleshooting / How it works</summary>
     <div style="margin-top:0.75rem;line-height:1.7">
       <p>This tool fetches data from <strong style="color:var(--white)">Moxfield</strong> and <strong style="color:var(--white)">EDHREC</strong> via a CORS proxy (required because browsers block direct cross-origin requests).</p>
       <br>
@@ -675,7 +675,7 @@
         <li>Your Moxfield profile must be <strong style="color:var(--white)">public</strong> — check Settings → Privacy on moxfield.com</li>
         <li>Try again in a minute — free CORS proxies occasionally go down briefly</li>
         <li>Try a different browser or disable any VPN/privacy extensions that might block the proxy</li>
-        <li>If corsproxy.io is consistently blocked, you can edit the <code>PROXIES</code> array at the top of the script to use your own proxy</li>
+        <li>For a permanent fix, deploy your own free Cloudflare Worker proxy and set <code>SELF_PROXY</code> at the top of the script — this removes the dependency on flaky public proxies entirely</li>
       </ul>
       <br>
       <p><strong style="color:var(--white)">Note on "New Cards":</strong> EDHREC marks cards as NEW when a set is freshly released. If there are no new cards, the section simply won't appear — that's normal between set releases.</p>
@@ -699,10 +699,21 @@
 // ─────────────────────────────────────────────
 // CORS proxy — tries multiple free proxies in sequence
 // If all fail, see the "Why am I getting errors?" section in the UI
+// ── PERMANENT FIX: deploy your own Cloudflare Worker (free, 100k req/day) and
+//    paste its URL below as the FIRST entry. Then the public proxies are just backup.
+//    Worker URL looks like: https://edhrec-proxy.<your-subdomain>.workers.dev
+const SELF_PROXY = '';  // e.g. 'https://edhrec-proxy.glenn.workers.dev'
+
 const PROXIES = [
-  url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
-  url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
-  // Add your own proxy here if needed: url => `https://your-proxy.example.com/?url=${encodeURIComponent(url)}`,
+  // 0. Your own Cloudflare Worker (only used if SELF_PROXY is set). Most reliable by far.
+  ...(SELF_PROXY ? [{ name: 'self', make: url => `${SELF_PROXY}/?url=${encodeURIComponent(url)}`, wrapped: false }] : []),
+  // 1. CodeTabs — currently the most reliable free public proxy. Returns raw content.
+  { name: 'codetabs',   make: url => `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(url)}`, wrapped: false },
+  // 2. AllOrigins — fallback. Wraps the response in JSON { contents: "..." }.
+  { name: 'allorigins', make: url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,        wrapped: true  },
+  // 3. corsproxy.io — last resort. Free tier is now heavily restricted and often 403s
+  //    from hosted origins (which the browser shows as a CORS error).
+  { name: 'corsproxy',  make: url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,                 wrapped: false },
 ];
 
 // Setting: skip fetching full deck card list (halves proxy requests — disable if proxies are struggling)
@@ -719,19 +730,29 @@ async function fetchWithTimeout(url, options = {}, ms = 20000) {
   }
 }
 
+// Space out requests so we don't trip the free proxies' rate limits (e.g. CodeTabs ~5/sec).
+let _lastFetchTs = 0;
+async function throttle(minGapMs = 300) {
+  const wait = minGapMs - (Date.now() - _lastFetchTs);
+  if (wait > 0) await sleep(wait);
+  _lastFetchTs = Date.now();
+}
+
 async function proxyFetch(url, options = {}) {
   let lastErr;
-  for (const makeProxy of PROXIES) {
-    // Try each proxy up to 2 times before moving to next
+  for (const proxy of PROXIES) {
+    // Try each proxy up to 2 times before moving to the next
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const proxyUrl = makeProxy(url);
-        const resp = await fetchWithTimeout(proxyUrl, options);
-        if (!resp.ok) { lastErr = new Error(`HTTP ${resp.status}`); break; }
-        // allorigins wraps response in JSON { contents: "..." }
-        if (proxyUrl.includes('allorigins')) {
+        await throttle();
+        const resp = await fetchWithTimeout(proxy.make(url), options);
+        if (!resp.ok) { lastErr = new Error(`${proxy.name} HTTP ${resp.status}`); break; }
+        if (proxy.wrapped) {
+          // allorigins-style { contents: "..." } wrapper
           const json = await resp.json();
-          return { ok: true, status: 200, text: async () => json.contents, json: async () => JSON.parse(json.contents) };
+          const body = json.contents;
+          if (body == null) { lastErr = new Error(`${proxy.name} empty body`); break; }
+          return { ok: true, status: 200, text: async () => body, json: async () => JSON.parse(body) };
         }
         return resp;
       } catch(e) {
@@ -740,7 +761,7 @@ async function proxyFetch(url, options = {}) {
       }
     }
   }
-  throw new Error(`All CORS proxies failed. ${lastErr?.message || ''}. See troubleshooting tips below.`);
+  throw new Error(`All CORS proxies failed (${lastErr?.message || 'unknown'}). See troubleshooting tips below.`);
 }
 
 // ─────────────────────────────────────────────
@@ -1440,5 +1461,6 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 
 
-</body>
-</html>
+
+
+</body></html>
